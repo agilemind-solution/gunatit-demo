@@ -8,15 +8,20 @@ const BUILD = Date.now().toString(36);
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const wa = (text) => `https://wa.me/${site.whatsappRaw}?text=${encodeURIComponent(text)}`;
 
-/* Brand glyphs (Instagram, Facebook) and the Synquera mark slot */
+/* Brand glyphs (Instagram, Facebook, WhatsApp) and the Synquera mark slot */
+const ICON_WA = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3Z"/></svg>`;
+const ICON_PH = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>`;
+const ICON_ML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm2.2.5L12 12.2 18.8 7H5.2Z"/></svg>`;
+// Riya: friendly illustrated assistant avatar for the demo chatbot
+const RIYA = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="32" fill="#f6d9c6"/><path d="M10 64c2-13 12-18 22-18s20 5 22 18Z" fill="#10162c"/><path d="M26 44h12v8c-3 3-9 3-12 0Z" fill="#e9b894"/><path d="M14 33c0-13 8-21 18-21s18 8 18 21c0 7-1 14-4 18-2-8-3-10-3-10H21s-1 2-3 10c-3-4-4-11-4-18Z" fill="#2a1a1a"/><ellipse cx="32" cy="33" rx="11.5" ry="13.5" fill="#f2c9a8"/><path d="M20 30c3-9 9-12 14-12 5 0 9 3 10 6-6 1-17 0-24 6Z" fill="#2a1a1a"/><circle cx="27.5" cy="34" r="1.5" fill="#2a1a1a"/><circle cx="36.5" cy="34" r="1.5" fill="#2a1a1a"/><path d="M28 40c2.5 2.3 5.5 2.3 8 0" fill="none" stroke="#b5483f" stroke-width="1.8" stroke-linecap="round"/><circle cx="24.5" cy="38" r="2.3" fill="#ef9a8e" opacity=".45"/><circle cx="39.5" cy="38" r="2.3" fill="#ef9a8e" opacity=".45"/></svg>`;
 const ICON_IG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg>`;
 const ICON_FB = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg>`;
 // Drop the real file at public/assets/img/synquera-logo.svg (light-on-dark horizontal logo). Until then only the wordmark text shows.
 const SYN = `<img class="syn-logo" src="/assets/img/synquera-logo.svg" alt="" width="20" height="20" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">`;
-const demoBar = `<div class="demo-bar" role="note"><p>Concept demo by <a class="syn-credit" href="/pitch">${SYN}<b>Synquera Technologies</b></a> for Gunatit Group. <span>Not the official website. Project details are indicative.</span></p><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Colours: Gunatit brand</button></div>`;
+const demoBar = `<div class="demo-bar" role="note"><p>Concept demo by <a class="syn-credit" href="/pitch">${SYN}<b>Synquera Technologies</b></a> for Gunatit Group. <span>Not the official website. Project details are indicative.</span></p><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Colours: Original</button></div>`;
 
 const chatData = {
-  hi: 'Hi, I am the Gunatit assistant. This is a demo with a few sample questions. Tap one to try it.',
+  hi: 'Hi, I am Riya from Gunatit. This is a demo with a few sample questions. Tap one to try it.',
   q: [
     { q: 'Which projects are you building?', a: `Our two new launches, <a href="/projects/zenith">Zenith</a> (4 and 5 BHK duplex) and <a href="/projects/allure">Allure</a> (3 BHK), are rising in Naranpura with Pacifica Companies. Antilia Anant, Antilia One and Antilia are ready to move. <a href="/projects">See all projects</a>.` },
     { q: 'How does redevelopment work?', a: `If your society is 25 years or older and 75% of members agree, we can start the process. Our team handles approvals, design, construction and moving. <a href="/redevelopment">Check your eligibility</a>.` },
@@ -28,11 +33,11 @@ const chatData = {
 const chatbot = `
   <div class="chat" data-chat>
     <button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
-      <span>Ask us</span>
+      <span class="chat-av">${RIYA}<i class="chat-dot"></i></span>
+      <span class="chat-lbl"><b>Ask Riya</b><small>Online now</small></span>
     </button>
-    <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Gunatit assistant (demo)" hidden>
-      <header><div><b>Gunatit assistant</b><small>Demo with sample replies</small></div><button type="button" class="chat-x" aria-label="Close chat" data-chat-toggle>×</button></header>
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Riya, Gunatit assistant (demo)" hidden>
+      <header><span class="chat-av sm">${RIYA}</span><div><b>Riya</b><small>Gunatit assistant, demo replies</small></div><button type="button" class="chat-x" aria-label="Close chat" data-chat-toggle>×</button></header>
       <div class="chat-log" role="log" aria-live="polite"><p class="msg bot">${chatData.hi}</p></div>
       <div class="chat-chips">${chatData.q.map((x, i) => `<button type="button" data-chat-q="${i}">${x.q}</button>`).join('')}</div>
       <script type="application/json" id="chat-data">${JSON.stringify(chatData.q).replace(/</g, '\\u003c')}</script>
@@ -226,7 +231,7 @@ const footer = () => `
       </div>
       <div>
         <h2 class="foot-h">Talk to us</h2>
-        <ul><li><a href="tel:+${site.phoneRaw}">${site.phone}</a></li><li><a href="${wa('Hi Gunatit, I would like to know more about your projects.')}" target="_blank" rel="noopener">WhatsApp ${site.whatsapp}</a></li><li><a href="mailto:${site.email}">${site.email}</a></li></ul>
+        <ul class="contact-list"><li><a href="tel:+${site.phoneRaw}">${ICON_PH}<span>${site.phone}</span></a></li><li><a href="${wa('Hi Gunatit, I would like to know more about your projects.')}" target="_blank" rel="noopener">${ICON_WA}<span>WhatsApp ${site.whatsapp}</span></a></li><li><a href="mailto:${site.email}">${ICON_ML}<span>${site.email}</span></a></li></ul>
       </div>
     </div>
     <div class="wrap foot-legal">
@@ -276,7 +281,7 @@ ${og ? `<meta property="og:image" content="${esc(og)}">` : ''}
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
 </head>
 <body>
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('gt-theme')==='classic')document.documentElement.dataset.theme='classic'}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('gt-theme')==='brand')document.documentElement.dataset.theme='brand'}catch(e){}</script>
 ${demoBar}
 ${nav(active)}
 <main id="main">
@@ -671,7 +676,7 @@ function contactPage() {
   <section class="page-head wrap narrow"><h1>Contact</h1><p class="lede">Call, WhatsApp or visit our sales office near the Nirnay Nagar underpass.</p></section>
   <section class="wrap contact-grid">
     <div class="contact-ways">
-      <div><h2>Sales</h2><p><a href="tel:+${site.phoneRaw}">${site.phone}</a></p><p><a href="${wa('Hi Gunatit, I have a question.')}" target="_blank" rel="noopener">WhatsApp ${site.whatsapp}</a></p><p><a href="mailto:${site.email}">${site.email}</a></p></div>
+      <div><h2>Sales</h2><p><a class="ic" href="tel:+${site.phoneRaw}">${ICON_PH}${site.phone}</a></p><p><a class="ic wa-ic" href="${wa('Hi Gunatit, I have a question.')}" target="_blank" rel="noopener">${ICON_WA}WhatsApp ${site.whatsapp}</a></p><p><a class="ic" href="mailto:${site.email}">${ICON_ML}${site.email}</a></p></div>
       <div><h2>Sales office</h2><p>${esc(site.salesOffice)}</p></div>
       <div><h2>Registered office</h2><p>${esc(site.registeredOffice)}</p></div>
     </div>

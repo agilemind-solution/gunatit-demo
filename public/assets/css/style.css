@@ -14,12 +14,12 @@
   --stone: #dcddd5;
   --text: #171c2c;
   --muted: #5a6072;
-  /* Gunatit brand theme (default): logo red. Classic theme below restores the original marigold. */
-  --sun: #e8202a;
-  --on-sun: #ffffff;
-  --sun-hi: #ff5c63;
-  --sun-deep: #c3161f;
-  --sun-rgb: 232, 32, 42;
+  /* Original theme (default): marigold. The Gunatit red theme is opt-in via html[data-theme='brand']. */
+  --sun: #efa31d;
+  --on-sun: #171c2c;
+  --sun-hi: #efa31d;
+  --sun-deep: #b97405;
+  --sun-rgb: 239, 163, 29;
   --lamp: #efa31d;
   --sage: #3f7a5c;
   --line: rgba(23, 28, 44, 0.14);
@@ -686,4 +686,24 @@ html.arriving .curtain-mark svg { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .msg.typing i, .social a { animation: none; transition: none; } }
 
-html[data-theme='classic'] { --sun: #efa31d; --on-sun: #171c2c; --sun-hi: #efa31d; --sun-deep: #b97405; --sun-rgb: 239, 163, 29; }
+html[data-theme='brand'] { --sun: #e8202a; --on-sun: #ffffff; --sun-hi: #ff5c63; --sun-deep: #c3161f; --sun-rgb: 232, 32, 42; }
+
+.demo-note .syn-logo, .demo-bar .syn-logo { height: 20px; }
+.demo-note .syn-logo { background: #fff; padding: 2px 4px; border-radius: 4px; height: 24px; }
+.contact-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+.contact-list a, a.ic { display: inline-flex; align-items: center; gap: 0.6rem; }
+.contact-list svg, a.ic svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.contact-list li:nth-child(2) svg { fill: #25d366; }
+.chat-fab { padding: 0.4rem 1.2rem 0.4rem 0.4rem; gap: 0.7rem; min-height: 64px; background: #fff; color: var(--ink); border: 1px solid rgba(16, 22, 44, 0.12); }
+.chat-av { position: relative; display: block; width: 52px; height: 52px; flex: none; border-radius: 50%; overflow: visible; }
+.chat-av svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.chat-av.sm { width: 40px; height: 40px; }
+.chat-dot { position: absolute; right: 1px; bottom: 2px; width: 13px; height: 13px; border-radius: 50%; background: #25d366; border: 2px solid #fff; }
+.chat-lbl { display: grid; text-align: left; line-height: 1.2; }
+.chat-lbl b { font: 700 var(--s0) var(--f-body); }
+.chat-lbl small { font-size: 0.78rem; color: #1f9d55; font-weight: 600; }
+.chat-panel header { justify-content: flex-start; }
+.chat-panel header > div { flex: 1; }
+.chat-panel header .chat-x { margin-left: auto; }
+@media (max-width: 900px) { .chat-lbl small { display: none; } .chat-fab { padding-right: 1rem; } }
+.wa-ic svg { fill: #25d366 !important; }
