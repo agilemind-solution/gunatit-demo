@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "gunatit-infrastructure-demo",
+  "name": "gunatit",
   "compatibility_date": "2026-09-07",
   "workers_dev": true,
   "preview_urls": true,
