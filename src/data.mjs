@@ -200,7 +200,7 @@ export const projects = [
 
 // Company timeline from MCA and GujRERA registration dates (verify with client).
 export const timeline = [
-  { year: '2018', text: 'Gunatit Infrastructure Pvt. Ltd. is incorporated in Ahmedabad.' },
+  { year: '2018', text: 'We incorporate Gunatit Infrastructure Pvt. Ltd. in Ahmedabad.' },
   { year: '2020', text: 'Antilia, the redevelopment of Som Gokul Apartments, is registered with GujRERA.' },
   { year: '2021', text: 'Antilia One, a second redevelopment of 200 homes in Ghatlodia, is registered.' },
   { year: '2022', text: 'Antilia Anant brings 2 and 3 BHK homes to Naranpura.' },

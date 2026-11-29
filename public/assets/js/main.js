@@ -27,7 +27,7 @@
     'cta.visit': 'સાઇટ વિઝિટ બુક કરો',
     'cta.projects': 'અમારા પ્રોજેક્ટ્સ જુઓ',
     'hero.h': 'અમદાવાદના ગમતા વિસ્તારોમાં નવાં ઘર.',
-    'hero.p': 'ગુણાતીત નારણપુરા, ઘાટલોડિયા અને નવા વાડજમાં રહેણાંક ટાવર બનાવે છે અને રીડેવલપ કરે છે, શાળા, મેટ્રો અને આપના સ્વજનોની નજીક.',
+    'hero.p': 'અમે નારણપુરા, ઘાટલોડિયા અને નવા વાડજમાં રહેણાંક ટાવર બનાવીએ છીએ અને રીડેવલપ કરીએ છીએ, શાળા, મેટ્રો અને આપના સ્વજનોની નજીક.',
   };
   const en = {};
   $$('[data-i18n]').forEach((el) => { en[el.dataset.i18n] = el.textContent; });
@@ -295,13 +295,20 @@
   const revealEls = $$('[data-reveal]');
   const counters = $$('[data-count]');
   if ('IntersectionObserver' in window && !reduced) {
+    // A clip-path'd element is reported as not visible, so wipe elements are watched through their parent.
+    const target = new Map();
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      en.target.classList.add('in');
-      if (en.target.dataset.count) countUp(en.target);
+      const el = target.get(en.target) || en.target;
+      el.classList.add('in');
+      if (el.dataset.count) countUp(el);
       io.unobserve(en.target);
     }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    revealEls.forEach((el) => io.observe(el));
+    revealEls.forEach((el) => {
+      const t = el.dataset.reveal === 'wipe' ? el.parentElement : el;
+      target.set(t, el);
+      io.observe(t);
+    });
     counters.forEach((el) => { el.textContent = '0'; io.observe(el); });
   } else {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -336,4 +343,65 @@
   window.addEventListener('scroll', () => { if (!fxTick) { requestAnimationFrame(() => { onScrollFx(); fxTick = false; }); fxTick = true; } }, { passive: true });
   window.addEventListener('resize', onScrollFx);
   onScrollFx();
+})();
+
+// demo chatbot: scripted replies, no network
+(() => {
+  const root = document.querySelector('[data-chat]');
+  if (!root) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const panel = root.querySelector('.chat-panel');
+  const fab = root.querySelector('.chat-fab');
+  const log = root.querySelector('.chat-log');
+  const data = JSON.parse(document.getElementById('chat-data').textContent);
+  const set = (open) => {
+    panel.hidden = !open;
+    fab.setAttribute('aria-expanded', String(open));
+    root.classList.toggle('open', open);
+    if (open) panel.querySelector('.chat-chips button').focus();
+    else fab.focus();
+  };
+  root.querySelectorAll('[data-chat-toggle]').forEach((b) => b.addEventListener('click', () => set(panel.hidden)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false); });
+  const add = (cls, html) => {
+    const p = document.createElement('p');
+    p.className = 'msg ' + cls;
+    p.innerHTML = html;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  };
+  root.querySelectorAll('[data-chat-q]').forEach((b) => b.addEventListener('click', () => {
+    const item = data[Number(b.dataset.chatQ)];
+    add('me', item.q);
+    const typing = add('bot typing', '<i></i><i></i><i></i>');
+    setTimeout(() => {
+      typing.remove();
+      const m = add('bot', item.a);
+      m.querySelectorAll('[data-open]').forEach((x) => x.addEventListener('click', () => {
+        set(false);
+        const dlg = document.getElementById('modal-' + x.dataset.open);
+        if (dlg && dlg.showModal) dlg.showModal();
+      }));
+    }, reduced ? 0 : 650);
+  }));
+})();
+
+// demo colour switch: Gunatit brand (red) vs the original marigold
+(() => {
+  const btn = document.querySelector('[data-theme-toggle]');
+  if (!btn) return;
+  const root = document.documentElement;
+  const paint = () => {
+    const classic = root.dataset.theme === 'classic';
+    btn.textContent = classic ? 'Colours: Original' : 'Colours: Gunatit brand';
+    btn.setAttribute('aria-pressed', String(classic));
+  };
+  btn.addEventListener('click', () => {
+    const classic = root.dataset.theme !== 'classic';
+    if (classic) root.dataset.theme = 'classic'; else delete root.dataset.theme;
+    try { localStorage.setItem('gt-theme', classic ? 'classic' : 'brand'); } catch { /* storage unavailable */ }
+    paint();
+  });
+  paint();
 })();

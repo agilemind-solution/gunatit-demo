@@ -7,6 +7,37 @@ const OUT = new URL('../public/', import.meta.url);
 const BUILD = Date.now().toString(36);
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const wa = (text) => `https://wa.me/${site.whatsappRaw}?text=${encodeURIComponent(text)}`;
+
+/* Brand glyphs (Instagram, Facebook) and the Synquera mark slot */
+const ICON_IG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg>`;
+const ICON_FB = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg>`;
+// Drop the real file at public/assets/img/synquera-logo.svg (light-on-dark horizontal logo). Until then only the wordmark text shows.
+const SYN = `<img class="syn-logo" src="/assets/img/synquera-logo.svg" alt="" width="20" height="20" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">`;
+const demoBar = `<div class="demo-bar" role="note"><p>Concept demo by <a class="syn-credit" href="/pitch">${SYN}<b>Synquera Technologies</b></a> for Gunatit Group. <span>Not the official website. Project details are indicative.</span></p><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Colours: Gunatit brand</button></div>`;
+
+const chatData = {
+  hi: 'Hi, I am the Gunatit assistant. This is a demo with a few sample questions. Tap one to try it.',
+  q: [
+    { q: 'Which projects are you building?', a: `Our two new launches, <a href="/projects/zenith">Zenith</a> (4 and 5 BHK duplex) and <a href="/projects/allure">Allure</a> (3 BHK), are rising in Naranpura with Pacifica Companies. Antilia Anant, Antilia One and Antilia are ready to move. <a href="/projects">See all projects</a>.` },
+    { q: 'How does redevelopment work?', a: `If your society is 25 years or older and 75% of members agree, we can start the process. Our team handles approvals, design, construction and moving. <a href="/redevelopment">Check your eligibility</a>.` },
+    { q: 'I want to visit a site', a: `We will arrange a visit and share the location on WhatsApp. <button type="button" class="chat-act" data-open="visit">Book a site visit</button>` },
+    { q: 'How can I reach the team?', a: `Call <a href="tel:+${site.phoneRaw}">${site.phone}</a> or message us on <a href="${wa('Hi Gunatit, I would like to know more about your projects.')}" target="_blank" rel="noopener">WhatsApp</a>.` },
+  ],
+};
+
+const chatbot = `
+  <div class="chat" data-chat>
+    <button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+      <span>Ask us</span>
+    </button>
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Gunatit assistant (demo)" hidden>
+      <header><div><b>Gunatit assistant</b><small>Demo with sample replies</small></div><button type="button" class="chat-x" aria-label="Close chat" data-chat-toggle>×</button></header>
+      <div class="chat-log" role="log" aria-live="polite"><p class="msg bot">${chatData.hi}</p></div>
+      <div class="chat-chips">${chatData.q.map((x, i) => `<button type="button" data-chat-q="${i}">${x.q}</button>`).join('')}</div>
+      <script type="application/json" id="chat-data">${JSON.stringify(chatData.q).replace(/</g, '\\u003c')}</script>
+    </section>
+  </div>`;
 const write = (path, html) => {
   const url = new URL(path, OUT);
   mkdirSync(new URL('.', url), { recursive: true });
@@ -178,8 +209,12 @@ const footer = () => `
     <div class="wrap foot-grid">
       <div class="foot-brand">
         <a href="/" class="brand">${logo}</a>
-        <p>${esc(site.legalName)} builds and redevelops homes in Ahmedabad's western neighbourhoods.</p>
+        <p class="foot-name">${esc(site.legalName)}</p>
         <p class="small">CIN ${site.cin}</p>
+        <ul class="social" aria-label="Follow us">
+          <li><a href="${site.instagram}" target="_blank" rel="noopener" aria-label="Gunatit on Instagram">${ICON_IG}</a></li>
+          <li><a href="${site.facebook}" target="_blank" rel="noopener" aria-label="Gunatit on Facebook">${ICON_FB}</a></li>
+        </ul>
       </div>
       <div>
         <h2 class="foot-h">Projects</h2>
@@ -191,12 +226,12 @@ const footer = () => `
       </div>
       <div>
         <h2 class="foot-h">Talk to us</h2>
-        <ul><li><a href="tel:+${site.phoneRaw}">${site.phone}</a></li><li><a href="${wa('Hi Gunatit, I would like to know more about your projects.')}" target="_blank" rel="noopener">WhatsApp ${site.whatsapp}</a></li><li><a href="mailto:${site.email}">${site.email}</a></li><li><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a> and <a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a></li></ul>
+        <ul><li><a href="tel:+${site.phoneRaw}">${site.phone}</a></li><li><a href="${wa('Hi Gunatit, I would like to know more about your projects.')}" target="_blank" rel="noopener">WhatsApp ${site.whatsapp}</a></li><li><a href="mailto:${site.email}">${site.email}</a></li></ul>
       </div>
     </div>
     <div class="wrap foot-legal">
       <p>All projects are registered with the Gujarat Real Estate Regulatory Authority. Registration numbers are shown on each project page and can be checked at <a href="https://gujrera.gujarat.gov.in/" target="_blank" rel="noopener">gujrera.gujarat.gov.in</a>. Images and plans are indicative and do not form part of any offer or contract.</p>
-      <p class="demo-note">Concept website prepared by <a href="/pitch">Synquera Technologies</a> for discussion with ${esc(site.legalName)} Details are compiled from public sources and are to be confirmed by the client.</p>
+      <p class="demo-note">Concept website prepared by <a class="syn-credit" href="/pitch">${SYN}Synquera Technologies</a> for discussion with ${esc(site.legalName)} Details are compiled from public sources and are to be confirmed by the client.</p>
     </div>
   </footer>
   <div class="mobile-bar" aria-label="Quick contact">
@@ -241,12 +276,14 @@ ${og ? `<meta property="og:image" content="${esc(og)}">` : ''}
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('gt-theme')==='classic')document.documentElement.dataset.theme='classic'}catch(e){}</script>
+${demoBar}
 ${nav(active)}
 <main id="main">
 ${body}
 </main>
 ${footer()}
+${chatbot}
 <div class="curtain" aria-hidden="true"><span class="curtain-mark"><svg viewBox="0 0 40 40"><path d="M8 34V14l12-8 12 8v20" /><path d="M14 34V20h12v14" /><path d="M20 20v14" /></svg></span></div>
 <script src="/assets/js/main.js?v=${BUILD}" defer></script>
 </body>
@@ -303,7 +340,7 @@ function home() {
     <div class="hero-grid wrap">
       <div class="hero-copy">
         <h1 id="hero-h" data-i18n="hero.h" class="split">${'New homes in the neighbourhoods Ahmedabad already loves.'.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ')}</h1>
-        <p class="lede" data-i18n="hero.p">Gunatit builds and redevelops residential towers in Naranpura, Ghatlodia and Nava Vadaj, close to schools, the metro and the people you grew up with.</p>
+        <p class="lede" data-i18n="hero.p">We build and redevelop residential towers in Naranpura, Ghatlodia and Nava Vadaj, close to schools, the metro and the people you grew up with.</p>
         <div class="hero-cta">
           <a class="btn btn-sun" href="/projects" data-i18n="cta.projects">See our projects</a>
           <button class="btn btn-ghost" type="button" data-open="visit" data-i18n="cta.visit">Book a site visit</button>
@@ -317,7 +354,7 @@ function home() {
   </section>
 
   <section class="intro wrap" aria-labelledby="intro-h">
-    <h2 id="intro-h" class="statement">Since ${site.founded}, Gunatit has delivered <em class="num" data-count="${homesDelivered}">${homesDelivered}+</em> homes across <em class="num">${ready}</em> GujRERA-registered projects, two of them redevelopments of ageing societies. Our next two, Zenith and Allure, are rising in Naranpura with Pacifica Companies.</h2>
+    <h2 id="intro-h" class="statement">Since ${site.founded}, we have delivered <em class="num" data-count="${homesDelivered}">${homesDelivered}+</em> homes across <em class="num">${ready}</em> GujRERA-registered projects, two of them redevelopments of ageing societies. Our next two, Zenith and Allure, are rising in Naranpura with Pacifica Companies.</h2>
     <div class="intro-cols">
       <p>We work in the city's established western neighbourhoods, where families already have their schools, temples, doctors and relatives close by. Our buildings let them stay in that life and upgrade the home around it.</p>
       <p>Every project is registered with GujRERA, and every page on this site shows its registration number, so you can verify it yourself before you visit.</p>
@@ -355,7 +392,7 @@ function home() {
         <h2 id="redev-h" data-reveal>Is your society ready for redevelopment?</h2>
         <p class="lede">Antilia and Antilia One both began as older apartment buildings. If your society is 25 years or older, your members may be able to move into a new building with lifts, parking and more space, without leaving the neighbourhood.</p>
         <p>Answer four questions for an instant indication, then ask us for a free feasibility visit.</p>
-        <a class="text-link" href="/redevelopment">How redevelopment with Gunatit works</a>
+        <a class="text-link" href="/redevelopment">How redevelopment with us works</a>
       </div>
       ${redevChecker('home-check')}
     </div>
@@ -548,8 +585,8 @@ function projectPage(p) {
   </section>
 
   <section class="wrap more">
-    <h2 data-reveal>More from Gunatit</h2>
-    <div class="more-grid">${others.slice(0, 3).map((q, i) => `<a data-reveal="wipe" style="--rd:${i * 100}ms" class="more-item" href="/projects/${q.slug}">${media(q, q.images[0])}<span class="more-t">${esc(q.name)}</span><span class="more-m">${esc(q.locality)}, ${esc(q.status.toLowerCase())}</span></a>`).join('')}</div>
+    <h2 data-reveal>More of our projects</h2>
+    <div class="more-grid">${others.slice(0, 3).map((q, i) => `<a data-reveal style="--rd:${i * 100}ms" class="more-item" href="/projects/${q.slug}">${media(q, q.images[0])}<span class="more-t">${esc(q.name)}</span><span class="more-m">${esc(q.locality)}, ${esc(q.status.toLowerCase())}</span></a>`).join('')}</div>
   </section>
 
   <dialog class="lightbox" data-lightbox aria-label="Image viewer"><form method="dialog"><button class="lb-x" aria-label="Close">×</button></form><img alt="" referrerpolicy="no-referrer"><button class="lb-prev" type="button" aria-label="Previous image">‹</button><button class="lb-next" type="button" aria-label="Next image">›</button></dialog>`;
@@ -610,7 +647,7 @@ function aboutPage() {
   const body = `
   <section class="page-head wrap narrow">
     <h1 data-reveal>About Gunatit</h1>
-    <p class="lede">Gunatit Infrastructure Pvt. Ltd. was founded in Ahmedabad in ${site.founded}. We build and redevelop residential towers in the city's established western neighbourhoods, for families who want a new home without leaving the area they know.</p>
+    <p class="lede">We were founded in Ahmedabad in ${site.founded}. We build and redevelop residential towers in the city's established western neighbourhoods, for families who want a new home without leaving the area they know.</p>
   </section>
   <section class="wrap about-vals">
     <div><h2>Close to the life you have</h2><p>Naranpura, Ghatlodia and Nava Vadaj already have the schools, hospitals, temples and markets families rely on. We choose land there instead of on the city's edge.</p></div>
@@ -650,7 +687,7 @@ function privacyPage() {
   <h2>What we collect</h2><p>When you fill in a form we receive your name, mobile number, the project you're interested in and any date or message you add. We also record which page and advertising campaign brought you to the site.</p>
   <h2>How we use it</h2><p>Only to respond to your enquiry: to call or message you about the project, share brochures and arrange site visits. We do not sell your details.</p>
   <h2>Your choices</h2><p>You can ask us to stop contacting you or delete your details at any time by writing to <a href="mailto:${site.email}">${site.email}</a>.</p>
-  <p class="fine">Draft for the concept site. The final policy is to be reviewed by Gunatit's legal advisor.</p></section>`;
+  <p class="fine">Draft for the concept site. The final policy is to be reviewed by our legal advisor.</p></section>`;
   write('privacy.html', layout({ path: '/privacy', title: 'Privacy policy | Gunatit Infrastructure', desc: 'How Gunatit Infrastructure handles enquiries made through this website.', body }));
 }
 
