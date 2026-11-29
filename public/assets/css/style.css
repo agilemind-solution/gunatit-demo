@@ -742,3 +742,11 @@ html[data-theme='brand'] { --sun: #e8202a; --on-sun: #ffffff; --sun-hi: #ff5c63;
   .syn-logo { height: 16px; }
 }
 @media (max-width: 600px) { .theme-toggle { display: none; } .demo-bar p { text-align: center; } }
+
+/* ---- intro statement: headline left, supporting copy right ---- */
+.intro-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.statement { max-width: 18ch; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.12; }
+.intro-body { padding-top: 0.6rem; border-left: 3px solid var(--sun); padding-left: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 1.1rem; }
+.intro-body p { margin: 0; max-width: 46ch; color: var(--muted); line-height: 1.65; }
+.intro-body .intro-lead { color: var(--ink); font-size: var(--s1); font-weight: 500; line-height: 1.5; }
+@media (max-width: 900px) { .intro-grid { grid-template-columns: 1fr; gap: 1.75rem; } .statement { max-width: none; } }

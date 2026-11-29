@@ -360,10 +360,13 @@ function home() {
   </section>
 
   <section class="intro wrap" aria-labelledby="intro-h">
-    <h2 id="intro-h" class="statement">Since ${site.founded}, we have delivered <em class="num" data-count="${homesDelivered}">${homesDelivered}+</em> homes across <em class="num">${ready}</em> GujRERA-registered projects, two of them redevelopments of ageing societies. Our next two, Zenith and Allure, are rising in Naranpura with Pacifica Companies.</h2>
-    <div class="intro-cols">
-      <p>We work in the city's established western neighbourhoods, where families already have their schools, temples, doctors and relatives close by. Our buildings let them stay in that life and upgrade the home around it.</p>
-      <p>Every project is registered with GujRERA, and every page on this site shows its registration number, so you can verify it yourself before you visit.</p>
+    <div class="intro-grid">
+      <h2 id="intro-h" class="statement">Since ${site.founded}, we have delivered <em class="num" data-count="${homesDelivered}">${homesDelivered}+</em> homes across <em class="num">${ready}</em> GujRERA-registered projects.</h2>
+      <div class="intro-body">
+        <p class="intro-lead">Two of them are redevelopments of ageing societies. Our next two, Zenith and Allure, are rising in Naranpura with Pacifica Companies.</p>
+        <p>We work in the city's established western neighbourhoods, where families already have their schools, temples, doctors and relatives close by. Our buildings let them stay in that life and upgrade the home around it.</p>
+        <p>Every project is registered with GujRERA, and every page on this site shows its registration number, so you can verify it yourself before you visit.</p>
+      </div>
     </div>
   </section>
 
