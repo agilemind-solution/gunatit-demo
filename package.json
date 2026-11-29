@@ -1,0 +1,10 @@
+{
+  "name": "gunatit-infrastructure-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "deploy": "node scripts/build.mjs && npx wrangler deploy"
+  }
+}
