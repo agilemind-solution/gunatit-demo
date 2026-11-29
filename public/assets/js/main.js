@@ -295,20 +295,25 @@
   const revealEls = $$('[data-reveal]');
   const counters = $$('[data-count]');
   if ('IntersectionObserver' in window && !reduced) {
-    // A clip-path'd element is reported as not visible, so wipe elements are watched through their parent.
-    const target = new Map();
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      const el = target.get(en.target) || en.target;
-      el.classList.add('in');
-      if (el.dataset.count) countUp(el);
+      en.target.classList.add('in');
+      if (en.target.dataset.count) countUp(en.target);
       io.unobserve(en.target);
     }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    revealEls.forEach((el) => {
-      const t = el.dataset.reveal === 'wipe' ? el.parentElement : el;
-      target.set(t, el);
-      io.observe(t);
-    });
+    // Wipe elements are fully clipped before they reveal, so they are checked by position instead of by IntersectionObserver.
+    let wipes = [];
+    revealEls.forEach((el) => { if (el.dataset.reveal === 'wipe') wipes.push(el); else io.observe(el); });
+    const checkWipes = () => {
+      const lim = window.innerHeight * 0.9;
+      wipes = wipes.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < lim && r.bottom > 0) { el.classList.add('in'); return false; }
+        return true;
+      });
+      if (!wipes.length) window.removeEventListener('scroll', checkWipes);
+    };
+    if (wipes.length) { window.addEventListener('scroll', checkWipes, { passive: true }); window.addEventListener('resize', checkWipes); checkWipes(); }
     counters.forEach((el) => { el.textContent = '0'; io.observe(el); });
   } else {
     revealEls.forEach((el) => el.classList.add('in'));
