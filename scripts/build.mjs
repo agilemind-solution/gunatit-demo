@@ -13,7 +13,7 @@ const ICON_IG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
 const ICON_FB = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg>`;
 // Drop the real file at public/assets/img/synquera-logo.svg (light-on-dark horizontal logo). Until then only the wordmark text shows.
 const SYN = `<img class="syn-logo" src="/assets/img/synquera-logo.svg" alt="" width="20" height="20" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">`;
-const demoBar = `<div class="demo-bar" role="note"><p>Concept demo by <a class="syn-credit" href="/pitch">${SYN}<b>Synquera Technologies</b></a> for Gunatit Group. <span>Not the official website. Project details are indicative.</span></p></div>`;
+const demoBar = `<div class="demo-bar" role="note"><p>Concept demo by <a class="syn-credit" href="/pitch">${SYN}<b>Synquera Technologies</b></a> for Gunatit Group. <span>Not the official website. Project details are indicative.</span></p><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Colours: Gunatit brand</button></div>`;
 
 const chatData = {
   hi: 'Hi, I am the Gunatit assistant. This is a demo with a few sample questions. Tap one to try it.',
@@ -276,7 +276,7 @@ ${og ? `<meta property="og:image" content="${esc(og)}">` : ''}
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('gt-theme')==='classic')document.documentElement.dataset.theme='classic'}catch(e){}</script>
 ${demoBar}
 ${nav(active)}
 <main id="main">

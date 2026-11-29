@@ -386,3 +386,22 @@
     }, reduced ? 0 : 650);
   }));
 })();
+
+// demo colour switch: Gunatit brand (red) vs the original marigold
+(() => {
+  const btn = document.querySelector('[data-theme-toggle]');
+  if (!btn) return;
+  const root = document.documentElement;
+  const paint = () => {
+    const classic = root.dataset.theme === 'classic';
+    btn.textContent = classic ? 'Colours: Original' : 'Colours: Gunatit brand';
+    btn.setAttribute('aria-pressed', String(classic));
+  };
+  btn.addEventListener('click', () => {
+    const classic = root.dataset.theme !== 'classic';
+    if (classic) root.dataset.theme = 'classic'; else delete root.dataset.theme;
+    try { localStorage.setItem('gt-theme', classic ? 'classic' : 'brand'); } catch { /* storage unavailable */ }
+    paint();
+  });
+  paint();
+})();
