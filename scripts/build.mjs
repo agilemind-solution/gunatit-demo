@@ -178,7 +178,8 @@ const nav = (active) => {
         <ul>${links.map(([h, t, k]) => `<li><a href="${h}" data-i18n="${k}"${active === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>
       </nav>
       <div class="head-actions">
-        <button class="lang" type="button" data-lang-toggle aria-label="Switch language to Gujarati">ગુ</button>
+        <a class="head-call" href="tel:+${site.phoneRaw}" aria-label="Call ${site.phone}">${ICON_PH}<span>${site.phone}</span></a>
+        <button class="lang" type="button" data-lang-toggle aria-label="Switch language to Gujarati"><span class="on">EN</span><span class="gu">ગુ</span></button>
         <button class="btn btn-sun sm" type="button" data-open="visit" data-i18n="cta.visit">Book a site visit</button>
         <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger><span></span><span></span><span class="sr">Menu</span></button>
       </div>

@@ -36,7 +36,7 @@
     const dict = lang === 'gu' ? gu : en;
     $$('[data-i18n]').forEach((el) => { const t = dict[el.dataset.i18n]; if (t) el.textContent = t; });
     $$('[data-lang-toggle]').forEach((b) => {
-      b.textContent = lang === 'gu' ? 'EN' : 'ગુ';
+      b.classList.toggle('is-gu', lang === 'gu');
       b.setAttribute('aria-label', lang === 'gu' ? 'Switch language to English' : 'Switch language to Gujarati');
     });
   };
@@ -404,4 +404,13 @@
     paint();
   });
   paint();
+})();
+
+// header: soft shadow once the page scrolls
+(() => {
+  const head = document.querySelector('[data-head]');
+  if (!head) return;
+  const set = () => head.classList.toggle('is-scrolled', window.scrollY > 8);
+  set();
+  window.addEventListener('scroll', set, { passive: true });
 })();
