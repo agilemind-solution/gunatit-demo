@@ -15,7 +15,7 @@ or run `node scripts/build.mjs` and then `node scripts/serve.mjs`.
 
 ```
 src/data.mjs          # all company and project content (edit here). Fields marked verify: true need client confirmation
-scripts/build.mjs     # generates public/*.html (home, projects, 4 project pages, redevelopment, about, contact, privacy, pitch, 404)
+scripts/build.mjs     # generates public/*.html (home, projects, 5 project pages, redevelopment, about, contact, privacy, pitch, 404)
 scripts/serve.mjs     # zero-dependency preview server with clean URLs (like Cloudflare)
 public/assets/        # style.css and main.js, hand-written with no dependencies
 wrangler.jsonc        # Cloudflare Worker (static assets)
@@ -25,7 +25,7 @@ wrangler.jsonc        # Cloudflare Worker (static assets)
 ## Before the meeting
 
 - **Images** are hot-linked from portals and Pacifica's site for now. If an image fails to load, a blueprint drawing of the tower is shown instead. Replace them with the client's original renders in `public/assets/img/<slug>/` and update `images` in `src/data.mjs`.
-- **Logo:** a wordmark is used until we get the real logo.
+- **Logo:** save the real logo as `public/assets/img/gunatit-logo.png` and it shows in the header and footer automatically. Until then, the site tries the copy listed on property portals and falls back to the built-in wordmark.
 - **Leadership:** shows monogram placeholders. Add photos with `photo` in `site.directors`.
 - **Forms** are demo-only. They validate, capture UTM fields (see the console) and hand off to WhatsApp.
 - `/pitch` is the Synquera notes page linked from the footer.

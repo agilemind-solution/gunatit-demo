@@ -254,4 +254,86 @@
     };
     f.addEventListener('input', calc); calc();
   });
+
+  /* =========================================================
+     Motion layer (v2)
+     ========================================================= */
+  // page transition curtain
+  const curtain = $('.curtain');
+  if (curtain && !reduced) {
+    if (document.documentElement.classList.contains('arriving')) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.documentElement.classList.remove('arriving');
+        curtain.classList.add('leave');
+        setTimeout(() => curtain.classList.remove('leave'), 700);
+      }));
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const url = new URL(a.href, location.href);
+      if (a.target === '_blank' || url.origin !== location.origin || a.hasAttribute('download')) return;
+      if (url.pathname === location.pathname && url.hash) return;
+      e.preventDefault();
+      curtain.classList.add('cover');
+      try { sessionStorage.setItem('gt-nav', '1'); } catch { /* ignore */ }
+      setTimeout(() => { location.href = url.href; }, 560);
+    });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) curtain.classList.remove('cover', 'leave'); });
+  }
+
+  // scroll reveals + count-up
+  const countUp = (el) => {
+    const target = +el.dataset.count; const t0 = performance.now(); const dur = 1400;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur); const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      el.textContent = `${v}${k === 1 ? '+' : ''}`;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const revealEls = $$('[data-reveal]');
+  const counters = $$('[data-count]');
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      if (en.target.dataset.count) countUp(en.target);
+      io.unobserve(en.target);
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    revealEls.forEach((el) => io.observe(el));
+    counters.forEach((el) => { el.textContent = '0'; io.observe(el); });
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  // scroll-linked effects: Zenith spotlight, project hero parallax, rail image drift
+  const spot = $('[data-spot]');
+  const pHeroImg = $('.p-hero-media img');
+  const railImgs = $$('.panel-media .media img');
+  const desktop = window.matchMedia('(min-width: 901px)');
+  const onScrollFx = () => {
+    if (reduced) return;
+    const vh = window.innerHeight;
+    if (spot && desktop.matches) {
+      const r = spot.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (spot.offsetHeight - vh) * 1.25));
+      spot.style.setProperty('--p', p.toFixed(4));
+    }
+    if (pHeroImg) {
+      const y = Math.min(window.scrollY, vh);
+      pHeroImg.style.setProperty('--py', `${(y * 0.28).toFixed(1)}px`);
+    }
+    if (railImgs.length && desktop.matches) {
+      railImgs.forEach((img) => {
+        const b = img.parentNode.getBoundingClientRect();
+        const off = (b.left + b.width / 2 - window.innerWidth / 2) / window.innerWidth;
+        img.style.setProperty('--px', `${(-off * 60).toFixed(1)}px`);
+      });
+    }
+  };
+  let fxTick = false;
+  window.addEventListener('scroll', () => { if (!fxTick) { requestAnimationFrame(() => { onScrollFx(); fxTick = false; }); fxTick = true; } }, { passive: true });
+  window.addEventListener('resize', onScrollFx);
+  onScrollFx();
 })();

@@ -10,9 +10,9 @@
 
 ## 1. Summary
 
-Gunatit has three delivered projects (Antilia, Antilia One, Antilia Anant) and a new launch (Allure, with Pacifica). Two of them are redevelopments of older societies. **Online, though, the brand is effectively invisible.** The company domain doesn't serve a website, so the portals own every search for Gunatit's project names, and the newest launch is marketed on the partner's website instead.
+Gunatit has three delivered projects (Antilia, Antilia One, Antilia Anant) and two new launches with Pacifica Companies (Zenith and Allure). Two of them are redevelopments of older societies. **Online, though, the brand is effectively invisible.** The company domain doesn't serve a website, so the portals own every search for Gunatit's project names, and both new launches are marketed on the partner's website and broker pages instead.
 
-**The pitch in one line:** *Give Gunatit a website for the first time: one page per project, a redevelopment lead engine for housing societies, WhatsApp-first enquiries and full tracking, ready for the Allure launch campaigns.*
+**The pitch in one line:** *Give Gunatit a website for the first time: one page per project, a redevelopment lead engine for housing societies, WhatsApp-first enquiries and full tracking, ready for the Zenith and Allure launch campaigns.*
 
 ## 2. Findings
 
@@ -21,7 +21,7 @@ Gunatit has three delivered projects (Antilia, Antilia One, Antilia Anant) and a
 | F1 | 🔴 | **gunatitinfrastructure.com doesn't show a company website.** HTTPS fails with a TLS certificate error. HTTP serves a parked page with advertising trackers and a "Do Not Sell or Share My Personal Information" link. Google shows "No information is available for this page". | Verified. **Open it on a phone before the meeting** |
 | F2 | 🔴 | **The company email may be affected.** info@gunatitinfrastructure.com runs on the same domain. If the domain has lapsed or been parked, emails may bounce. | To verify |
 | F3 | 🔴 | **Portals capture the brand's demand.** Searches for Antilia, Antilia One and Antilia Anant return 99acres, MagicBricks, Housing.com, Square Yards, Houssed and others. Several show their own phone and WhatsApp numbers for site visits, not Gunatit's. | Verified by web search |
-| F4 | 🟠 | **Allure isn't on Gunatit's own channels.** The new launch (GujRERA MAA17432, registered Oct 2026) is promoted on pacificacompanies.co.in only. | Verified |
+| F4 | 🟠 | **Zenith and Allure aren't on Gunatit's own channels.** Both launches with Pacifica (GujRERA MAA17434 and MAA17432, registered Oct 2026) are promoted on pacificacompanies.co.in and broker pages only. | Verified |
 | F5 | 🟠 | **The brand name is fragmented:** "Gunatit Infrastructure", "Gunatit Developers" (Houssed) and "Gunatit Builders" (99acres). Justdial lists the company under *Ready Mix Concrete Dealers*. | Verified |
 | F6 | 🟠 | **Contact numbers don't match across sources:** +91 72720 02244 (brochure), +91 75728 68868 (Instagram), +91 90234 59092 (Facebook). Inconsistent NAP data hurts local search and confuses buyers. | Verified, client to choose one primary number |
 | F7 | 🟡 | **Social media is dormant.** Instagram @gunatitinfra has about 121 followers and no posts since Nov 2022. | Verified |
@@ -40,6 +40,7 @@ Gunatit has three delivered projects (Antilia, Antilia One, Antilia Anant) and a
 | Antilia | Nava Vadaj / Akhbar Nagar | 160 × 3 BHK (≈925 sq ft carpet), 0.98 acre | PR/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/RAA07140/150620 | Ready (possession from Jun 2024) | Redevelopment of Som Gokul Apartments |
 | Antilia One | Ghatlodia | 200 × 3 & 3.5 BHK, 1.11 acres, 3 blocks | …/AUDA/RAA09240/271021 | Ready | Redevelopment. Full brochure found (specs, 18 amenities, connectivity) |
 | Antilia Anant | Naranpura (Shastri Nagar Rd) | 2 & 3 BHK, 3 towers × 14 floors | …/AUDA/MAA10484/200722 | Ready | 4.3★ Google (39 reviews) |
+| Zenith | Naranpura (132 Ft Ring Road) | 4 BHK (3,695–4,410 sq ft SBU) and 5 BHK duplex sky villas, 4 towers, 2B+G+21 | …/Ahmedabad Municipal Corporation/MAA17434/081026/311231 | New launch (RERA possession Dec 2031) | Joint project with Pacifica Companies |
 | Allure | Naranpura | 3 BHK | MAA17432/081026/311230 | New launch | Joint project with Pacifica Companies |
 
 ## 4. What the concept site adds
@@ -47,8 +48,9 @@ Gunatit has three delivered projects (Antilia, Antilia One, Antilia Anant) and a
 | Capability | Today | Concept site |
 |---|---|---|
 | A working website | ❌ Parked domain | ✅ Fast static site on Cloudflare |
-| One page per project (RERA, sizes, amenities, specs, map, gallery) | ❌ | ✅ 4 shareable project URLs, ready for ads |
-| Signature hero | n/a | ✅ Blueprint skyline that draws and builds itself. Allure is shown under construction with a crane |
+| One page per project (RERA, sizes, amenities, map, gallery) | ❌ | ✅ 5 shareable project URLs, ready for ads |
+| Zenith launch spotlight | ❌ | ✅ Scroll-driven full-bleed reveal on the home page |
+| Signature hero | n/a | ✅ Blueprint skyline of all five projects that draws and builds itself. Zenith and Allure are shown under construction with cranes |
 | Redevelopment lead engine | ❌ | ✅ Eligibility checker (25-year and 75% consent rules) plus a committee enquiry flow |
 | Blueprint vs built slider | n/a | ✅ On every project page |
 | WhatsApp-first contact, sticky mobile bar | ❌ | ✅ |
@@ -61,7 +63,7 @@ Gunatit has three delivered projects (Antilia, Antilia One, Antilia Anant) and a
 ## 5. Recommended engagement (for discussion)
 
 1. **Website, 2–3 weeks:** recover or secure the domain and email, launch this site with original renders, verified data, GA4, GTM, Meta Pixel and working lead capture into a sheet or CRM.
-2. **Allure launch:** Google Search campaigns on project and locality keywords, plus Meta lead and retargeting campaigns sending traffic to the Allure page. Monthly reporting on cost per lead and per site visit.
+2. **Zenith and Allure launches:** Google Search campaigns on project and locality keywords, plus Meta lead and retargeting campaigns sending traffic to the two launch pages. Monthly reporting on cost per lead and per site visit.
 3. **Redevelopment pipeline:** outreach to 25+ year old societies in the three neighbourhoods, with checker leads routed straight to the team.
 4. **Reputation:** one primary phone number everywhere, Google Business Profiles for each project, and review requests from Antilia and Antilia One residents.
 

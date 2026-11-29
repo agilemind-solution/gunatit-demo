@@ -78,30 +78,31 @@ function tower({ x, base, w, floors, fh, wings, seed, crane = false, built = 1, 
   if (label) {
     const lx = x + w / 2;
     const ly = (crane ? top - fh * 6.3 : top - fh * 2.2);
-    labelSvg = `<g class="bp-label" style="--d:${(d0 + 2.2).toFixed(2)}s"><line x1="${lx}" y1="${ly + 8}" x2="${lx}" y2="${top - fh * 1.05}"/><text x="${lx}" y="${ly - 14}" text-anchor="middle" class="t1">${esc(label)}</text><text x="${lx}" y="${ly + 2}" text-anchor="middle" class="t2">${esc(sub)}</text></g>`;
+    labelSvg = `<g class="bp-label" style="--d:${(d0 + 2.2).toFixed(2)}s"><line x1="${lx}" y1="${ly + 8}" x2="${lx}" y2="${top - fh * 1.05}"/><text x="${lx}" y="${ly - 16}" text-anchor="middle" class="t1">${esc(label)}</text><text x="${lx}" y="${ly + 2}" text-anchor="middle" class="t2">${esc(sub)}</text></g>`;
   }
   const g = `<g class="bp-tower">${parts.join('')}${labelSvg}</g>`;
   return href ? `<a href="${href}" class="bp-link" aria-label="${esc(label)}, ${esc(sub)}">${g}</a>` : g;
 }
 
 function heroSkyline() {
-  const base = 700;
-  const fh = 33;
-  const order = ['allure', 'antilia-anant', 'antilia-one', 'antilia'];
+  const base = 770;
+  const fh = 26;
+  const order = ['zenith', 'allure', 'antilia-anant', 'antilia-one', 'antilia'];
   const layout = [
-    { x: 40, w: 170 },
-    { x: 262, w: 200 },
-    { x: 515, w: 180 },
-    { x: 748, w: 152 },
+    { x: 46, w: 176 },
+    { x: 268, w: 140 },
+    { x: 452, w: 178 },
+    { x: 672, w: 160 },
+    { x: 874, w: 138 },
   ];
   const towers = order.map((slug, i) => {
     const p = projects.find((q) => q.slug === slug);
-    return tower({ ...layout[i], base, fh, floors: p.floors, wings: p.wings, seed: 11 + i * 7, crane: p.statusKey === 'launch', built: p.statusKey === 'launch' ? 0.45 : 1, label: p.name, sub: p.locality, href: `/projects/${p.slug}`, i });
+    return tower({ ...layout[i], base, fh, floors: p.floors, wings: p.wings, seed: 11 + i * 7, crane: p.statusKey === 'launch', built: p.slug === 'zenith' ? 0.3 : p.statusKey === 'launch' ? 0.5 : 1, label: p.name, sub: p.locality, href: `/projects/${p.slug}`, i });
   });
-  return `<svg class="skyline" viewBox="0 0 930 730" role="img" aria-label="Blueprint drawing of Gunatit's four projects: Allure, Antilia Anant, Antilia One and Antilia">
-    <line class="bp-ground" pathLength="1" x1="0" y1="${base}" x2="930" y2="${base}"/>
+  return `<svg class="skyline" viewBox="0 0 1040 800" role="img" aria-label="Blueprint drawing of Gunatit's five projects: Zenith, Allure, Antilia Anant, Antilia One and Antilia">
+    <line class="bp-ground" pathLength="1" x1="0" y1="${base}" x2="1040" y2="${base}"/>
     ${towers.join('')}
-    <g class="bp-dim" style="--d:2.6s"><text x="925" y="722" text-anchor="end">Elevations drawn schematically, not to scale</text></g>
+    <g class="bp-dim" style="--d:2.6s"><text x="1035" y="794" text-anchor="end">Elevations drawn schematically, not to scale</text></g>
   </svg>`;
 }
 
@@ -122,7 +123,8 @@ const media = (p, src, { cls = '', alt = '', eager = false } = {}) => `
 /* ------------------------------------------------------------------ */
 /* Shared chrome                                                       */
 /* ------------------------------------------------------------------ */
-const logo = `<span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V14l12-8 12 8v20" /><path d="M14 34V20h12v14" /><path d="M20 20v14" /></svg><span class="logo-word"><b>Gunatit</b><small>Infrastructure</small></span></span>`;
+const [logoFirst, ...logoRest] = site.logoSources;
+const logo = `<span class="logo"><img class="logo-img" src="${logoFirst}" data-f="${logoRest.join('|')}" alt="Gunatit Infrastructure" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('has-img')" onerror="var f=(this.dataset.f||'').split('|').filter(Boolean);if(f.length){this.dataset.f=f.slice(1).join('|');this.src=f[0]}else{this.remove()}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V14l12-8 12 8v20" /><path d="M14 34V20h12v14" /><path d="M20 20v14" /></svg><span class="logo-word"><b>Gunatit</b><small>Infrastructure</small></span></span>`;
 
 const nav = (active) => {
   const links = [
@@ -229,6 +231,7 @@ const layout = ({ path, title, desc, body, active = '', schema = null, og = '' }
 <meta property="og:description" content="${esc(desc)}">
 ${og ? `<meta property="og:image" content="${esc(og)}">` : ''}
 <meta name="theme-color" content="#10162C">
+<script>try{if(sessionStorage.getItem("gt-nav")){document.documentElement.classList.add("arriving");sessionStorage.removeItem("gt-nav")}}catch(e){}</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#10162C"/><path d="M8 34V14l12-8 12 8v20M14 34V20h12v14M20 20v14" fill="none" stroke="#EFA31D" stroke-width="2.4"/></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,11 +241,13 @@ ${og ? `<meta property="og:image" content="${esc(og)}">` : ''}
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 ${nav(active)}
 <main id="main">
 ${body}
 </main>
 ${footer()}
+<div class="curtain" aria-hidden="true"><span class="curtain-mark"><svg viewBox="0 0 40 40"><path d="M8 34V14l12-8 12 8v20" /><path d="M14 34V20h12v14" /><path d="M20 20v14" /></svg></span></div>
 <script src="/assets/js/main.js?v=${BUILD}" defer></script>
 </body>
 </html>`;
@@ -297,7 +302,7 @@ function home() {
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-grid wrap">
       <div class="hero-copy">
-        <h1 id="hero-h" data-i18n="hero.h">New homes in the neighbourhoods Ahmedabad already loves.</h1>
+        <h1 id="hero-h" data-i18n="hero.h" class="split">${'New homes in the neighbourhoods Ahmedabad already loves.'.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ')}</h1>
         <p class="lede" data-i18n="hero.p">Gunatit builds and redevelops residential towers in Naranpura, Ghatlodia and Nava Vadaj, close to schools, the metro and the people you grew up with.</p>
         <div class="hero-cta">
           <a class="btn btn-sun" href="/projects" data-i18n="cta.projects">See our projects</a>
@@ -312,17 +317,19 @@ function home() {
   </section>
 
   <section class="intro wrap" aria-labelledby="intro-h">
-    <h2 id="intro-h" class="statement">Since ${site.founded}, Gunatit has delivered <em class="num">${homesDelivered}+</em> homes across <em class="num">${ready}</em> GujRERA-registered projects, two of them redevelopments of ageing societies. Our next, Allure, has just launched in Naranpura.</h2>
+    <h2 id="intro-h" class="statement">Since ${site.founded}, Gunatit has delivered <em class="num" data-count="${homesDelivered}">${homesDelivered}+</em> homes across <em class="num">${ready}</em> GujRERA-registered projects, two of them redevelopments of ageing societies. Our next two, Zenith and Allure, are rising in Naranpura with Pacifica Companies.</h2>
     <div class="intro-cols">
       <p>We work in the city's established western neighbourhoods, where families already have their schools, temples, doctors and relatives close by. Our buildings let them stay in that life and upgrade the home around it.</p>
       <p>Every project is registered with GujRERA, and every page on this site shows its registration number, so you can verify it yourself before you visit.</p>
     </div>
   </section>
 
+  ${spotlight()}
+
   <section class="rail" aria-labelledby="rail-h" data-rail>
     <div class="rail-sticky">
       <div class="rail-head wrap">
-        <h2 id="rail-h">Our projects</h2>
+        <h2 id="rail-h" data-reveal>Our projects</h2>
         <p class="rail-count"><span data-rail-index>1</span> of ${projects.length}</p>
       </div>
       <div class="rail-track" data-rail-track>
@@ -345,7 +352,7 @@ function home() {
   <section class="redev-band" aria-labelledby="redev-h">
     <div class="wrap redev-grid">
       <div>
-        <h2 id="redev-h">Is your society ready for redevelopment?</h2>
+        <h2 id="redev-h" data-reveal>Is your society ready for redevelopment?</h2>
         <p class="lede">Antilia and Antilia One both began as older apartment buildings. If your society is 25 years or older, your members may be able to move into a new building with lifts, parking and more space, without leaving the neighbourhood.</p>
         <p>Answer four questions for an instant indication, then ask us for a free feasibility visit.</p>
         <a class="text-link" href="/redevelopment">How redevelopment with Gunatit works</a>
@@ -356,7 +363,7 @@ function home() {
 
   <section class="map-sec wrap" aria-labelledby="map-h">
     <div class="map-copy">
-      <h2 id="map-h">All four projects sit within a few kilometres of each other</h2>
+      <h2 id="map-h" data-reveal>All five projects sit within a few kilometres of each other</h2>
       <p>Naranpura, Ghatlodia and Nava Vadaj are connected by the metro and close to Ashram Road, the Sabarmati riverfront and the old city. Select a project on the map to see where it is.</p>
       <ul class="map-list">${projects.map((p) => `<li><button type="button" data-pin="${p.slug}"><span class="dot ${p.statusKey}"></span>${esc(p.name)}<small>${esc(p.locality)}</small></button></li>`).join('')}</ul>
     </div>
@@ -366,7 +373,7 @@ function home() {
   <section class="visit-sec" aria-labelledby="visit-h">
     <div class="wrap visit-grid">
       <div>
-        <h2 id="visit-h">See a finished home before you decide</h2>
+        <h2 id="visit-h" data-reveal>See a finished home before you decide</h2>
         <p class="lede">Three of our projects are ready to move into. Book a visit and our team will walk you through sample flats, the clubhouse and the neighbourhood.</p>
         <ul class="visit-ways">
           <li><a href="tel:+${site.phoneRaw}"><strong>Call</strong> ${site.phone}</a></li>
@@ -377,7 +384,22 @@ function home() {
       ${enquiryForm({ id: 'home-form', intent: 'visit' })}
     </div>
   </section>`;
-  write('index.html', layout({ path: '/', title: 'Gunatit Infrastructure | Homes in Naranpura, Ghatlodia and Nava Vadaj, Ahmedabad', desc: 'Gunatit Infrastructure builds and redevelops homes in Ahmedabad: Allure, Antilia Anant, Antilia One and Antilia. 2, 3 and 3.5 BHK, RERA registered.', body, schema: orgSchema }));
+  write('index.html', layout({ path: '/', title: 'Gunatit Infrastructure | Homes in Naranpura, Ghatlodia and Nava Vadaj, Ahmedabad', desc: 'Gunatit Infrastructure builds and redevelops homes in Ahmedabad: Zenith, Allure, Antilia Anant, Antilia One and Antilia. 2 to 5 BHK, RERA registered.', body, schema: orgSchema }));
+}
+
+function spotlight() {
+  const z = projects.find((p) => p.slug === 'zenith');
+  return `<section class="spot" aria-labelledby="spot-h" data-spot>
+    <div class="spot-sticky">
+      <div class="spot-frame">${media(z, z.images[0], { alt: 'Zenith towers on 132 Ft Ring Road, artist\'s impression' })}</div>
+      <div class="spot-copy wrap">
+        <span class="pill launch">Now launching</span>
+        <h2 id="spot-h">Zenith</h2>
+        <p class="lede">${esc(z.tagline)}, Naranpura. A joint project with Pacifica Companies.</p>
+        <div class="hero-cta"><a class="btn btn-sun" href="/projects/zenith">Explore Zenith</a><button class="btn btn-ghost" type="button" data-open="brochure" data-project="zenith">Get brochure</button></div>
+      </div>
+    </div>
+  </section>`;
 }
 
 function schematicMap() {
@@ -392,8 +414,8 @@ function schematicMap() {
     if (p.slug === 'antilia-one') { x -= 10; y -= 8; }
     return `<a href="/projects/${p.slug}" class="pin ${p.statusKey}" data-pin-target="${p.slug}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="16" class="halo"/><circle r="7"/><text x="14" y="${p.slug === 'antilia' ? 22 : -12}">${esc(p.name)}</text></a>`;
   }).join('');
-  return `<figure class="map">
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic map of the four project locations">
+  return `<figure class="map" data-reveal="wipe">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic map of the five project locations">
       <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="grid"/></pattern></defs>
       <rect width="${W}" height="${H}" fill="url(#g)"/>
       <path class="river" d="M560 0 C 540 90, 585 170, 555 260 S 575 400, 548 460" />
@@ -410,20 +432,21 @@ function schematicMap() {
 function projectsPage() {
   const body = `
   <section class="page-head wrap">
-    <h1>Projects</h1>
-    <p class="lede">Four projects in Ahmedabad's western neighbourhoods. Filter by what you are looking for.</p>
+    <h1 data-reveal>Projects</h1>
+    <p class="lede">Five projects in Ahmedabad's western neighbourhoods. Filter by what you are looking for.</p>
     <div class="filters" role="group" aria-label="Filter projects" data-filters>
       <button type="button" aria-pressed="true" data-f="all">All</button>
       <button type="button" aria-pressed="false" data-f="ready">Ready to move</button>
       <button type="button" aria-pressed="false" data-f="launch">New launch</button>
       <button type="button" aria-pressed="false" data-f="2 BHK">2 BHK</button>
       <button type="button" aria-pressed="false" data-f="3 BHK">3 BHK</button>
+      <button type="button" aria-pressed="false" data-f="4 BHK">4 BHK and above</button>
       <button type="button" aria-pressed="false" data-f="redev">Redevelopment</button>
     </div>
   </section>
   <section class="wrap grid-projects" data-grid>
     ${projects.map((p) => `
-    <article class="card" data-tags="${esc([p.statusKey, ...p.configs, p.redevelopment ? 'redev' : ''].join('|'))}">
+    <article class="card" data-reveal="wipe" data-tags="${esc([p.statusKey, ...p.configs, p.redevelopment ? 'redev' : ''].join('|'))}">
       <a href="/projects/${p.slug}" class="card-link">
         ${media(p, p.images[0])}
         <div class="card-body">
@@ -436,7 +459,7 @@ function projectsPage() {
     </article>`).join('')}
     <p class="empty" hidden>No project matches this filter yet. <a href="/contact">Tell us what you are looking for</a> and we'll let you know when it launches.</p>
   </section>`;
-  write('projects.html', layout({ path: '/projects', active: '/projects', title: 'Projects by Gunatit Infrastructure, Ahmedabad', desc: 'Allure, Antilia Anant, Antilia One and Antilia: 2, 3 and 3.5 BHK homes in Naranpura, Ghatlodia and Nava Vadaj.', body }));
+  write('projects.html', layout({ path: '/projects', active: '/projects', title: 'Projects by Gunatit Infrastructure, Ahmedabad', desc: 'Zenith, Allure, Antilia Anant, Antilia One and Antilia: 2 to 5 BHK homes in Naranpura, Ghatlodia and Nava Vadaj.', body }));
 }
 
 function projectPage(p) {
@@ -468,13 +491,13 @@ function projectPage(p) {
 
   <section class="wrap p-overview">
     <div>
-      <h2>About ${esc(p.name)}</h2>
+      <h2 data-reveal>About ${esc(p.name)}</h2>
       <p class="big">${esc(p.summary)}</p>
       ${p.partner ? `<p class="partner">${esc(p.partner)}.</p>` : ''}
       ${p.rating ? `<p class="rating"><strong>${p.rating.value}</strong> out of 5 from ${p.rating.count} reviews on ${esc(p.rating.source)}</p>` : ''}
       <p class="addr">${esc(p.address)}</p>
     </div>
-    <figure class="compare" data-compare style="--pos:55%">
+    <figure class="compare" data-reveal="wipe" data-compare style="--pos:55%">
       <div class="compare-a">${fallbackArt(p, 0)}</div>
       <div class="compare-b">${media(p, p.images[1] || p.images[0])}</div>
       <input type="range" min="0" max="100" value="55" aria-label="Drag to compare the blueprint with the finished building" data-compare-range>
@@ -484,7 +507,7 @@ function projectPage(p) {
   </section>
 
   <section class="wrap p-plans">
-    <h2>Homes and sizes</h2>
+    <h2 data-reveal>Homes and sizes</h2>
     <table class="plans">
       <thead><tr><th scope="col">Home</th><th scope="col">Size</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
       <tbody>${p.plans.map((pl) => `<tr><th scope="row">${esc(pl.type)}</th><td>${esc(pl.area)}</td><td><button class="btn btn-line sm" type="button" data-open="brochure" data-project="${p.slug}">Floor plan and price</button></td></tr>`).join('')}</tbody>
@@ -500,7 +523,7 @@ function projectPage(p) {
   </section>
 
   <section class="wrap p-amen">
-    <h2>Amenities</h2>
+    <h2 data-reveal>Amenities</h2>
     <ul class="amen">${p.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
   </section>
 
@@ -508,7 +531,7 @@ function projectPage(p) {
 
   <section class="wrap p-loc">
     <div>
-      <h2>Location</h2>
+      <h2 data-reveal>Location</h2>
       <ul class="conn">${p.connectivity.map(([k, v]) => `<li><span>${esc(k)}</span><strong>${esc(v)}</strong></li>`).join('')}</ul>
       <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
@@ -525,8 +548,8 @@ function projectPage(p) {
   </section>
 
   <section class="wrap more">
-    <h2>More from Gunatit</h2>
-    <div class="more-grid">${others.map((q) => `<a class="more-item" href="/projects/${q.slug}">${media(q, q.images[0])}<span class="more-t">${esc(q.name)}</span><span class="more-m">${esc(q.locality)}, ${esc(q.status.toLowerCase())}</span></a>`).join('')}</div>
+    <h2 data-reveal>More from Gunatit</h2>
+    <div class="more-grid">${others.slice(0, 3).map((q, i) => `<a data-reveal="wipe" style="--rd:${i * 100}ms" class="more-item" href="/projects/${q.slug}">${media(q, q.images[0])}<span class="more-t">${esc(q.name)}</span><span class="more-m">${esc(q.locality)}, ${esc(q.status.toLowerCase())}</span></a>`).join('')}</div>
   </section>
 
   <dialog class="lightbox" data-lightbox aria-label="Image viewer"><form method="dialog"><button class="lb-x" aria-label="Close">×</button></form><img alt="" referrerpolicy="no-referrer"><button class="lb-prev" type="button" aria-label="Previous image">‹</button><button class="lb-next" type="button" aria-label="Next image">›</button></dialog>`;
@@ -546,15 +569,15 @@ function projectPage(p) {
 function redevPage() {
   const body = `
   <section class="page-head wrap narrow">
-    <h1>Redevelopment for housing societies</h1>
+    <h1 data-reveal>Redevelopment for housing societies</h1>
     <p class="lede">Many of Ahmedabad's apartment buildings from the 1980s and 1990s now need constant repair, have no lifts and too little parking. Redevelopment replaces the old building with a new one on the same land, and members move back into larger, safer homes.</p>
   </section>
   <section class="wrap redev-proof">
-    ${['antilia', 'antilia-one'].map((s) => { const p = projects.find((q) => q.slug === s); return `<a class="proof" href="/projects/${p.slug}">${media(p, p.images[0])}<div><h2>${esc(p.name)}</h2><p>${esc(p.summary.split('. ')[0])}.</p></div></a>`; }).join('')}
+    ${['antilia', 'antilia-one'].map((s) => { const p = projects.find((q) => q.slug === s); return `<a data-reveal="wipe" class="proof" href="/projects/${p.slug}">${media(p, p.images[0])}<div><h2>${esc(p.name)}</h2><p>${esc(p.summary.split('. ')[0])}.</p></div></a>`; }).join('')}
   </section>
   <section class="wrap steps-sec" aria-labelledby="steps-h">
     <h2 id="steps-h">How it works, step by step</h2>
-    <ol class="steps">${redevSteps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
+    <ol class="steps">${redevSteps.map((s, i) => `<li data-reveal style="--rd:${i * 90}ms"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
   </section>
   <section class="redev-band">
     <div class="wrap redev-grid">
@@ -586,21 +609,21 @@ function redevPage() {
 function aboutPage() {
   const body = `
   <section class="page-head wrap narrow">
-    <h1>About Gunatit</h1>
+    <h1 data-reveal>About Gunatit</h1>
     <p class="lede">Gunatit Infrastructure Pvt. Ltd. was founded in Ahmedabad in ${site.founded}. We build and redevelop residential towers in the city's established western neighbourhoods, for families who want a new home without leaving the area they know.</p>
   </section>
   <section class="wrap about-vals">
     <div><h2>Close to the life you have</h2><p>Naranpura, Ghatlodia and Nava Vadaj already have the schools, hospitals, temples and markets families rely on. We choose land there instead of on the city's edge.</p></div>
-    <div><h2>Redevelopment, done openly</h2><p>Two of our four projects replaced ageing apartment buildings. We share feasibility, approvals and timelines with every member, not only the committee.</p></div>
+    <div><h2>Redevelopment, done openly</h2><p>Two of our five projects replaced ageing apartment buildings. We share feasibility, approvals and timelines with every member, not only the committee.</p></div>
     <div><h2>Registered and verifiable</h2><p>Every project shows its GujRERA registration number on this site, so buyers can check it themselves.</p></div>
   </section>
   <section class="wrap timeline-sec" aria-labelledby="tl-h">
     <h2 id="tl-h">Our journey so far</h2>
-    <ol class="timeline">${timeline.map((t) => `<li><span class="tl-year">${t.year}</span><p>${esc(t.text)}</p></li>`).join('')}</ol>
+    <ol class="timeline">${timeline.map((t, i) => `<li data-reveal style="--rd:${i * 70}ms"><span class="tl-year">${t.year}</span><p>${esc(t.text)}</p></li>`).join('')}</ol>
   </section>
   <section class="wrap leaders" aria-labelledby="ld-h">
     <h2 id="ld-h">Leadership</h2>
-    <ul class="leader-list">${site.directors.map((d) => `<li>${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<span class="mono" aria-hidden="true">${d.initials}</span>`}<h3>${esc(d.name)}</h3><p>${esc(d.role)}</p></li>`).join('')}</ul>
+    <ul class="leader-list">${site.directors.map((d, i) => `<li data-reveal="wipe" style="--rd:${i * 120}ms">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<span class="mono" aria-hidden="true">${d.initials}</span>`}<h3>${esc(d.name)}</h3><p>${esc(d.role)}</p></li>`).join('')}</ul>
     <p class="fine">Directors as filed with the Ministry of Corporate Affairs. Profiles and photographs to be added.</p>
   </section>`;
   write('about.html', layout({ path: '/about', active: '/about', title: 'About Gunatit Infrastructure, Ahmedabad', desc: 'Gunatit Infrastructure Pvt. Ltd., founded in 2018, builds and redevelops homes in Naranpura, Ghatlodia and Nava Vadaj.', body, schema: orgSchema }));
@@ -634,8 +657,8 @@ function privacyPage() {
 function pitchPage() {
   const rows = [
     ['A website that loads', 'The current domain shows a certificate error or a parked page', 'Fast, secure site on a global CDN'],
-    ['One page per project', 'None', 'Four project pages with RERA, sizes, amenities, map and gallery'],
-    ['Allure on Gunatit\'s own site', 'Only on Pacifica\'s website', 'Dedicated launch page ready for ads'],
+    ['One page per project', 'None', 'Five project pages with RERA, sizes, amenities, map and gallery'],
+    ['Zenith and Allure on Gunatit\'s own site', 'Only on Pacifica\'s and brokers\' websites', 'Launch pages and a Zenith spotlight, ready for ads'],
     ['Redevelopment enquiries', 'None', 'Eligibility checker and committee enquiry flow'],
     ['WhatsApp-first contact', 'Phone numbers differ between sources', 'One number everywhere, sticky mobile bar'],
     ['Brochure and price requests', 'Only through portals', 'Brochure gated behind a short form'],
@@ -650,7 +673,7 @@ function pitchPage() {
       <li>gunatitinfrastructure.com does not show a company website. HTTPS fails with a certificate error and HTTP serves a parked page with advertising trackers.</li>
       <li>Buyers searching for Antilia, Antilia One or Antilia Anant land on portals such as 99acres, MagicBricks, Housing.com, Square Yards and Houssed, several of which show their own phone numbers for site visits.</li>
       <li>The brand appears under different names: Gunatit Infrastructure, Gunatit Developers and Gunatit Builders. One directory lists the company as a ready-mix concrete dealer.</li>
-      <li>Allure, the newest launch, is promoted on the partner's website, not on Gunatit's own.</li>
+      <li>Zenith and Allure, the two new launches with Pacifica, are promoted on the partner's website and on broker pages, not on Gunatit's own.</li>
       <li>Instagram @gunatitinfra has had no posts since November 2022.</li>
       <li>Antilia Anant has a 4.3 star Google rating from 39 reviews, a strong asset that the brand does not use today.</li>
     </ul>
@@ -660,7 +683,7 @@ function pitchPage() {
     <h2>Suggested next steps</h2>
     <ol>
       <li><strong>Website, 2 to 3 weeks.</strong> This site on the gunatitinfrastructure.com domain with original renders, verified content, GA4, Google Tag Manager, Meta Pixel, working forms and a fixed company email.</li>
-      <li><strong>Allure launch campaigns.</strong> Google Search and Meta lead campaigns pointed at the Allure page, with monthly cost-per-lead and site-visit reporting.</li>
+      <li><strong>Zenith and Allure launch campaigns.</strong> Google Search and Meta lead campaigns pointed at the two launch pages, with monthly cost-per-lead and site-visit reporting.</li>
       <li><strong>Redevelopment pipeline.</strong> Targeted outreach to older societies in Naranpura, Ghatlodia and Nava Vadaj, with leads from the eligibility checker going straight to the team.</li>
     </ol>
     <p class="fine">We don't promise specific lead numbers. Targets are set after a 30-day baseline with tracking in place.</p>

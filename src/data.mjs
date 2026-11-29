@@ -21,6 +21,8 @@ export const site = {
   email: 'info@gunatitinfrastructure.com',
   salesOffice: 'B/H Trisha Hospital, Nr. Nirnay Nagar Underpass, Ghatlodia, Ahmedabad 380061',
   registeredOffice: '8 Narayan Bungalow Part 2, Nr. Prasang Party Plot, Gota, Ahmedabad, Gujarat',
+  // Logo: drop the real file at public/assets/img/gunatit-logo.png and it is used first.
+  logoSources: ['/assets/img/gunatit-logo.png', 'https://www.propertybaazi.com/media/builders/bldr_1689e3e25f694932ab243c4b83b8da3d/logo.webp', 'https://imgcdn.houssed.com/assets/Files/Developer/FirmLogos/93ca5ef8f8091d6a450a30d679cba2cd.webp'],
   instagram: 'https://www.instagram.com/gunatitinfra/',
   facebook: 'https://www.facebook.com/gunatitinfra/',
   directors: [
@@ -33,9 +35,41 @@ export const site = {
 
 const HOUSSED = 'https://imgcdn.houssed.com/assets/Files/Projects/7958/';
 const SQY = 'https://static.squareyards.com/resources/images/ahmedabad/project-image/gunatit-antilia-one-project-';
+const ZEN = 'https://zenith.spaceageconsultants.com/_next/static/media/';
 const PAC = 'https://pacificacompanies.co.in/wp-content/uploads/2026/06/';
 
 export const projects = [
+  {
+    slug: 'zenith',
+    name: 'Zenith',
+    tagline: '4 BHK homes and 5 BHK duplex sky villas on 132 Ft Ring Road',
+    status: 'New launch',
+    statusKey: 'launch',
+    locality: 'Naranpura',
+    address: '132 Feet Ring Road, Naranpura, Ahmedabad',
+    partner: 'A joint project with Pacifica Companies',
+    configs: ['4 BHK', '5 BHK duplex'],
+    rera: 'PR/GJ/AHMEDABAD/AHMEDABAD CITY/Ahmedabad Municipal Corporation/MAA17434/081026/311231',
+    floors: 21, wings: 4, hue: 4,
+    coords: [23.0552, 72.5462],
+    featured: true,
+    summary:
+      'Zenith is a collection of large 4 BHK homes and 5 BHK duplex sky villas in four towers on 132 Ft Ring Road. Residents live above a landscaped podium raised from the street, with a pool, mini theatre, banquet hall, mandir and derasar, and more than forty shared spaces.',
+    facts: [
+      ['Homes', '4 BHK and 5 BHK duplex sky villas'],
+      ['Towers', '4 towers, 2B + G + 21 floors'],
+      ['Status', 'New launch, RERA registered Oct 2026'],
+      ['Partner', 'Pacifica Companies'],
+    ],
+    plans: [
+      { type: '4 BHK', area: '3,695 to 4,410 sq ft super built-up' },
+      { type: '5 BHK duplex sky villa', area: 'Shared on request' },
+    ],
+    amenities: ['Swimming pool and splash pool', 'Steam and sauna', 'Gymnasium', 'Yoga pavilion', 'Mini theatre', 'Banquet hall', 'Double-height lounge', 'Business centre', 'Library and co-working', 'Box cricket', 'Play court', 'Amphitheatre', 'Reflection pool with mist fountains', 'Mandir', 'Derasar and upashray', 'Children play area', 'Senior citizen seating', 'Escalator to podium'],
+    connectivity: [['Ankur Road', '5 minutes'], ['Vijay Nagar metro', '7 minutes'], ['Sabarmati railway station', '15 minutes'], ['Airport', '25 minutes']],
+    images: [ZEN + 'hero-towers.1qz5lb-o9g1vg.jpg', ZEN + 'zenith-03.2db6r82oe620k.jpg', ZEN + 'hero-aerial.0qbrziu3zlr4h.webp', ZEN + 'zenith-01.2u32dampl02_8.jpg', ZEN + 'zenith-02.0h7s_yo_utum3.jpg', ZEN + 'amenity-mandir-podium.1cdnf91ots6m6.jpg'],
+    verify: true,
+  },
   {
     slug: 'allure',
     name: 'Allure',
@@ -171,7 +205,7 @@ export const timeline = [
   { year: '2021', text: 'Antilia One, a second redevelopment of 200 homes in Ghatlodia, is registered.' },
   { year: '2022', text: 'Antilia Anant brings 2 and 3 BHK homes to Naranpura.' },
   { year: '2024', text: 'Families move into Antilia.' },
-  { year: '2026', text: 'Allure launches in Naranpura with Pacifica Companies.' },
+  { year: '2026', text: 'Zenith and Allure launch in Naranpura, both with Pacifica Companies.' },
 ];
 
 export const redevSteps = [
